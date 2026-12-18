@@ -39,9 +39,6 @@
 
 <br/>
 
-<div align="center">
-  <img src="./assets/divider.svg" width="100%" alt="" />
-</div>
 
 ## Focus
 
@@ -57,9 +54,6 @@ delegates chosen by measurement. Token streaming into UI with cancellation and b
 Latency and memory budgets tracked per build, eval harnesses so a release is a number and
 not an opinion, and small sharp tools that shorten the loop.
 
-<div align="center">
-  <img src="./assets/divider.svg" width="100%" alt="" />
-</div>
 
 ## Details
 
@@ -94,9 +88,6 @@ not an opinion, and small sharp tools that shorten the loop.
 
 </details>
 
-<div align="center">
-  <img src="./assets/divider.svg" width="100%" alt="" />
-</div>
 
 <!-- uncomment once public repos exist: stats cards light up
 <div align="center">
