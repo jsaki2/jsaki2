@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="168" viewBox="0 0 900 168" role="img"
+     aria-label="jsaki2 — Android systems and on-device AI, working from the bottom up">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#f8f5ee"/>
+      <stop offset="100%" stop-color="#efeade"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#d5cdbd" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <clipPath id="head-clip"><rect width="900" height="168" rx="10"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#head-clip)">
+    <rect width="900" height="168" fill="url(#paper)"/>
+    <rect width="900" height="168" fill="url(#grid)"/>
+
+    <!-- left identity -->
+    <rect x="36" y="36" width="24" height="2" fill="#b23b1e"/>
+    <text x="68" y="41" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5"
+          fill="#b23b1e" letter-spacing="1.6">ANDROID SYSTEMS · ON-DEVICE AI</text>
+    <text x="36" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="44"
+          fill="#1d1c1a" letter-spacing="-0.5">jsaki2</text>
+    <text x="36" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="15" fill="#4d4f55">Working the edge-AI loop from the bottom up</text>
+    <text x="36" y="147" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="15" fill="#4d4f55">— operating system first, small models second.</text>
+
+    <!-- divider -->
+    <line x1="556" y1="28" x2="556" y2="140" stroke="#d5cdbd" stroke-width="1.2"/>
+
+    <!-- right colophon -->
+    <circle cx="583" cy="37" r="4" fill="#b23b1e">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <text x="595" y="41" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5"
+          fill="#b23b1e" letter-spacing="1.4">NOW · OS LAYER</text>
+
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
+      <text x="578" y="74" fill="#5c5f66">BASE</text>
+      <text x="638" y="74" fill="#1d1c1a">Android · AP / EC / BIOS</text>
+
+      <text x="578" y="102" fill="#5c5f66">NEXT</text>
+      <text x="638" y="102" fill="#1d1c1a">LiteRT · llama.cpp · int4</text>
+
+      <text x="578" y="130" fill="#5c5f66">GOAL</text>
+      <text x="638" y="130" fill="#1d1c1a">Offline-first edge devices</text>
+    </g>
+
+    <!-- crop marks -->
+    <g stroke="#c9c1b0" stroke-width="1.2" fill="none">
+      <path d="M12 24 V12 H24"/><path d="M876 12 H888 V24"/>
+      <path d="M888 144 V156 H876"/><path d="M24 156 H12 V144"/>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="898.5" height="166.5" rx="10" fill="none" stroke="#c9c1b0" stroke-width="1.5"/>
+</svg>

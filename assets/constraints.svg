@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="252" viewBox="0 0 900 252" role="img"
+     aria-label="On-device constraints: resident memory ceiling and prefill versus decode bottlenecks">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#f8f5ee"/>
+      <stop offset="100%" stop-color="#efeade"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#d5cdbd" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <clipPath id="cons-clip"><rect width="900" height="252" rx="10"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#cons-clip)">
+    <rect width="900" height="252" fill="url(#paper)"/>
+    <rect width="900" height="252" fill="url(#grid)"/>
+
+    <text x="32" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5"
+          fill="#b23b1e" letter-spacing="1.6">ON-DEVICE CONSTRAINTS — WHAT DECIDES WHETHER A MODEL ACTUALLY WORKS</text>
+
+    <!-- 01 · RESIDENT MEMORY -->
+    <g>
+      <rect x="32" y="52" width="408" height="156" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.3"/>
+      <text x="50" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5"
+            fill="#b23b1e" letter-spacing="1.4">01 · RESIDENT MEMORY</text>
+      <text x="50" y="103" font-family="Georgia, 'Times New Roman', serif" font-size="19"
+            fill="#1d1c1a">Must stay under lmkd / CMA ceiling</text>
+
+      <!-- stacked footprint bar -->
+      <rect x="50" y="118" width="372" height="18" rx="3" fill="#efeade" stroke="#c9c1b0" stroke-width="1"/>
+      <rect x="50" y="118" width="170" height="18" rx="3" fill="#b23b1e"/>
+      <rect x="222" y="118" width="88" height="18" fill="#1d1c1a"/>
+      <rect x="312" y="118" width="34" height="18" fill="#5c5f66"/>
+      <line x1="374" y1="112" x2="374" y2="142" stroke="#b23b1e" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text x="380" y="131" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#b23b1e">cap</text>
+
+      <!-- legend / formulas -->
+      <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12">
+        <rect x="50" y="152" width="8" height="8" rx="1" fill="#b23b1e"/>
+        <text x="65" y="160" fill="#4d4f55">Weights   params × bits/8 + quant scales</text>
+
+        <rect x="50" y="171" width="8" height="8" rx="1" fill="#1d1c1a"/>
+        <text x="65" y="179" fill="#4d4f55">KV cache  2 × L × H_kv × D × ctx × fp16</text>
+
+        <rect x="50" y="190" width="8" height="8" rx="1" fill="#5c5f66"/>
+        <text x="65" y="198" fill="#5c5f66">Runtime   buffers, activations, local RAG</text>
+      </g>
+    </g>
+
+    <!-- 02 · LATENCY & THERMAL ENVELOPE -->
+    <g>
+      <rect x="460" y="52" width="408" height="156" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.3"/>
+      <text x="478" y="78" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5"
+            fill="#b23b1e" letter-spacing="1.4">02 · LATENCY &amp; THERMAL ENVELOPE</text>
+      <text x="478" y="103" font-family="Georgia, 'Times New Roman', serif" font-size="19"
+            fill="#1d1c1a">Two bottlenecks, one power budget</text>
+
+      <rect x="478" y="118" width="76" height="20" rx="3" fill="#efeade" stroke="#c9c1b0" stroke-width="1"/>
+      <text x="516" y="132" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace"
+            font-size="11" fill="#1d1c1a">PREFILL</text>
+      <text x="564" y="132" font-family="ui-monospace, Menlo, Consolas, monospace"
+            font-size="12.5" fill="#1d1c1a">compute-bound · ctx ÷ NPU/GPU rate</text>
+
+      <rect x="478" y="148" width="76" height="20" rx="3" fill="#b23b1e"/>
+      <text x="516" y="162" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace"
+            font-size="11" fill="#f8f5ee">DECODE</text>
+      <text x="564" y="162" font-family="ui-monospace, Menlo, Consolas, monospace"
+            font-size="12.5" fill="#1d1c1a">bandwidth-bound · LPDDR BW ÷ bytes</text>
+
+      <line x1="478" y1="180" x2="848" y2="180" stroke="#d5cdbd" stroke-width="1"/>
+      <text x="478" y="198" font-family="ui-monospace, Menlo, Consolas, monospace"
+            font-size="12" fill="#5c5f66">Thermal HAL throttling trims clocks on repeat runs.</text>
+    </g>
+
+    <text x="32" y="232" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">first-principles limits only — real numbers will go here once measured on hardware</text>
+
+    <!-- crop marks -->
+    <g fill="none" stroke="#c9c1b0" stroke-width="1.2">
+      <path d="M12 24 V12 H24"/><path d="M876 12 H888 V24"/>
+      <path d="M888 228 V240 H876"/><path d="M24 240 H12 V228"/>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="898.5" height="250.5" rx="10" fill="none" stroke="#c9c1b0" stroke-width="1.5"/>
+</svg>
