@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img"
+     aria-label="Two nested loops: a fast offline local interaction loop between human input and device runtime, inside a slow versioned evaluation and safe rollback loop">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#f8f5ee"/>
+      <stop offset="100%" stop-color="#efeade"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#d5cdbd" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <marker id="head" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#1d1c1a"/>
+    </marker>
+    <clipPath id="loop-clip"><rect width="900" height="440" rx="10"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#loop-clip)">
+    <rect width="900" height="440" fill="url(#paper)"/>
+    <rect width="900" height="440" fill="url(#grid)"/>
+
+    <text x="32" y="34" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5"
+          fill="#b23b1e" letter-spacing="1.6">TWO LOOPS — FAST OFFLINE INTERACTION INSIDE A SLOW EVAL &amp; UPDATE CYCLE</text>
+
+    <!-- left zone: fast offline loop -->
+    <rect x="28" y="50" width="460" height="332" rx="6" fill="#f8f5ee" fill-opacity="0.55"
+          stroke="#b23b1e" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <text x="44" y="72" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5"
+          fill="#b23b1e" letter-spacing="1.4">FAST LOOP · ON-DEVICE (OFFLINE)</text>
+
+    <!-- right zone: slow eval & update loop -->
+    <rect x="568" y="50" width="304" height="332" rx="6" fill="#f8f5ee" fill-opacity="0.45"
+          stroke="#c9c1b0" stroke-width="1.3"/>
+    <text x="584" y="72" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5"
+          fill="#5c5f66" letter-spacing="1.4">SLOW LOOP · VERSION &amp; FLEET</text>
+
+    <!-- travelling signals drawn BEFORE cards so cards conceal them while passing inside -->
+    <g>
+      <circle r="9" fill="#b23b1e" fill-opacity="0.22">
+        <animate attributeName="r" values="7;11;7" dur="1.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="4.4" fill="#b23b1e"/>
+      <animateMotion dur="4.5s" repeatCount="indefinite" path="M170 140 V310 H306 V140 Z"/>
+    </g>
+
+    <g>
+      <circle r="8" fill="#1d1c1a" fill-opacity="0.18"/>
+      <circle r="4" fill="#1d1c1a"/>
+      <animateMotion dur="11s" repeatCount="indefinite" path="M380 141 H720 V311 H380 Z"/>
+    </g>
+
+    <!-- internal arrows (fast loop) -->
+    <g fill="none" stroke="#1d1c1a" stroke-width="1.5" stroke-linecap="round">
+      <path d="M170 196 V252" marker-end="url(#head)"/>
+      <path d="M306 256 V200" marker-end="url(#head)"/>
+    </g>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">
+      <text x="158" y="229" text-anchor="end">input</text>
+      <text x="318" y="229">response &amp; cancel</text>
+    </g>
+
+    <!-- bridge arrows + slow loop vertical arrow -->
+    <g fill="none" stroke="#1d1c1a" stroke-width="1.5" stroke-linecap="round">
+      <path d="M466 141 H578" marker-end="url(#head)"/>
+      <path d="M720 196 V252" marker-end="url(#head)"/>
+      <path d="M582 311 H470" marker-end="url(#head)"/>
+    </g>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">
+      <text x="528" y="131" text-anchor="middle">metrics</text>
+      <text x="732" y="229">eval gate</text>
+      <text x="528" y="301" text-anchor="middle">update</text>
+      <text x="528" y="329" text-anchor="middle" fill="#b23b1e">rollback</text>
+    </g>
+
+    <!-- 01 · Human & environment -->
+    <g>
+      <rect x="52" y="88" width="412" height="106" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+      <text x="70" y="112" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#b23b1e" letter-spacing="1.4">01 · HUMAN &amp; ENVIRONMENT</text>
+      <text x="70" y="139" font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="#1d1c1a">Real-world input &amp; feedback</text>
+      <text x="70" y="162" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#4d4f55">voice · sensors · confirm / cancel / retry</text>
+      <text x="70" y="181" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">outdoor wearables · home &amp; XR spaces</text>
+    </g>
+
+    <!-- 02 · Device, OS & small model -->
+    <g>
+      <rect x="52" y="258" width="412" height="106" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+      <text x="70" y="282" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#b23b1e" letter-spacing="1.4">02 · DEVICE, OS &amp; SMALL MODEL</text>
+      <text x="70" y="309" font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="#1d1c1a">Local sensing &amp; edge runtime</text>
+      <text x="70" y="332" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#4d4f55">Android / Linux · thermal &amp; power · CHRE / MCU</text>
+      <text x="70" y="351" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">swappable models · deterministic safety path</text>
+    </g>
+
+    <!-- 03 · Field telemetry & eval -->
+    <g>
+      <rect x="584" y="88" width="272" height="106" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.4"/>
+      <text x="602" y="112" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#b23b1e" letter-spacing="1.4">03 · FIELD TELEMETRY &amp; EVAL</text>
+      <text x="602" y="139" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#1d1c1a">Compare by version</text>
+      <text x="602" y="162" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#4d4f55">opt-in failure replays</text>
+      <text x="602" y="181" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">P95 latency · heat · drift</text>
+    </g>
+
+    <!-- 04 · Staged rollout -->
+    <g>
+      <rect x="584" y="258" width="272" height="106" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.4"/>
+      <text x="602" y="282" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#b23b1e" letter-spacing="1.4">04 · STAGED ROLLOUT</text>
+      <text x="602" y="309" font-family="Georgia, 'Times New Roman', serif" font-size="20" fill="#1d1c1a">Update or roll back</text>
+      <text x="602" y="332" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#4d4f55">canary on one device first</text>
+      <text x="602" y="351" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">safe fallback if UX regresses</text>
+    </g>
+
+    <!-- bottom caption -->
+    <text x="32" y="418" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#5c5f66">local control stays fast and offline — cloud exists to measure regressions and roll back safely</text>
+
+    <!-- crop marks -->
+    <g fill="none" stroke="#c9c1b0" stroke-width="1.2">
+      <path d="M12 24 V12 H24"/><path d="M876 12 H888 V24"/>
+      <path d="M888 416 V428 H876"/><path d="M24 428 H12 V416"/>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="898.5" height="438.5" rx="10" fill="none" stroke="#c9c1b0" stroke-width="1.5"/>
+</svg>

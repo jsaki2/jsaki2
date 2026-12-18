@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="174" viewBox="0 0 900 174" role="img"
-     aria-label="jsaki2 — Exploring a closed loop from Android OS and small models to interactive hardware and cloud management">
+     aria-label="jsaki2 — Exploring how local sensing and small models make everyday outdoor and home devices more capable, offline and controllable">
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="0.7" y2="1">
       <stop offset="0%" stop-color="#f8f5ee"/>
@@ -18,35 +18,35 @@
     <!-- left identity -->
     <rect x="36" y="36" width="24" height="2" fill="#b23b1e"/>
     <text x="68" y="41" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5"
-          fill="#b23b1e" letter-spacing="1.6">ANDROID OS · ON-DEVICE AI · EDGE LOOP</text>
+          fill="#b23b1e" letter-spacing="1.6">LOCAL SENSING · ANDROID SYSTEMS · EDGE AI</text>
     <text x="36" y="96" font-family="Georgia, 'Times New Roman', serif" font-size="44"
           fill="#1d1c1a" letter-spacing="-0.5">jsaki2</text>
     <text x="36" y="126" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-          font-size="15" fill="#4d4f55">Exploring a closed loop from Android OS and small models</text>
+          font-size="15" fill="#4d4f55">Exploring how local sensing and small models make everyday</text>
     <text x="36" y="148" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
-          font-size="15" fill="#4d4f55">to interactive hardware and cloud fleet management.</text>
+          font-size="15" fill="#4d4f55">outdoor &amp; home devices more capable — offline and controllable.</text>
 
     <!-- divider -->
-    <line x1="548" y1="28" x2="548" y2="146" stroke="#d5cdbd" stroke-width="1.2"/>
+    <line x1="536" y1="28" x2="536" y2="146" stroke="#d5cdbd" stroke-width="1.2"/>
 
     <!-- right status -->
-    <circle cx="578" cy="37" r="4" fill="none" stroke="#b23b1e" stroke-width="1.4">
+    <circle cx="564" cy="37" r="4" fill="none" stroke="#b23b1e" stroke-width="1.4">
       <animate attributeName="r" values="4;11" dur="2.4s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0.75;0" dur="2.4s" repeatCount="indefinite"/>
     </circle>
-    <circle cx="578" cy="37" r="3.8" fill="#b23b1e"/>
-    <text x="592" y="41" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12"
-          fill="#b23b1e" letter-spacing="1.4">NOW · FILLING IN OS</text>
+    <circle cx="564" cy="37" r="3.8" fill="#b23b1e"/>
+    <text x="578" y="41" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12"
+          fill="#b23b1e" letter-spacing="1.4">EARLY · EVOLVING DIRECTION</text>
 
     <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13">
-      <text x="572" y="76" fill="#5c5f66">START</text>
-      <text x="644" y="76" fill="#1d1c1a">Android · AP / EC / BIOS</text>
+      <text x="558" y="76" fill="#5c5f66">CORE</text>
+      <text x="622" y="76" fill="#1d1c1a">Android OS · thermal · power</text>
 
-      <text x="572" y="104" fill="#5c5f66">NEXT</text>
-      <text x="644" y="104" fill="#1d1c1a">Small models on device</text>
+      <text x="558" y="104" fill="#5c5f66">EDGE</text>
+      <text x="622" y="104" fill="#1d1c1a">Local models · sensing · MCU</text>
 
-      <text x="572" y="132" fill="#5c5f66">STATE</text>
-      <text x="644" y="132" fill="#1d1c1a">Rough idea · evolving</text>
+      <text x="558" y="132" fill="#5c5f66">LOOP</text>
+      <text x="622" y="132" fill="#1d1c1a">Offline first · safe rollback</text>
     </g>
 
     <!-- crop marks -->

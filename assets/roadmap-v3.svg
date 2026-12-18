@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="248" viewBox="0 0 900 248" role="img"
+     aria-label="Outcome-gated milestone roadmap: 00 Need, 01 Baseline, 02 Tune, then 03 Interact and 04 Update in parallel">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0.7" y2="1">
+      <stop offset="0%" stop-color="#f8f5ee"/>
+      <stop offset="100%" stop-color="#efeade"/>
+    </linearGradient>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" fill="none" stroke="#d5cdbd" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <marker id="road-head" viewBox="0 0 8 8" refX="6.6" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#c9c1b0"/>
+    </marker>
+    <clipPath id="road-clip"><rect width="900" height="248" rx="10"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#road-clip)">
+    <rect width="900" height="248" fill="url(#paper)"/>
+    <rect width="900" height="248" fill="url(#grid)"/>
+
+    <text x="32" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5"
+          fill="#b23b1e" letter-spacing="1.6">MILESTONE ROADMAP — OUTCOME-GATED, WITH 03 &amp; 04 IN PARALLEL</text>
+
+    <!-- sequential spine + parallel fork -->
+    <g fill="none" stroke="#c9c1b0" stroke-width="1.6">
+      <path d="M48 122 H462"/>
+      <path d="M462 122 C520 122, 536 86, 590 86" marker-end="url(#road-head)"/>
+      <path d="M462 122 C520 122, 536 158, 590 158" marker-end="url(#road-head)"/>
+    </g>
+    <line x1="48" y1="122" x2="150" y2="122" stroke="#b23b1e" stroke-width="2"/>
+    <text x="530" y="126" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace"
+          font-size="11" fill="#b23b1e" letter-spacing="0.4">parallel</text>
+
+    <!-- dual travelling signals splitting after 02 -->
+    <g>
+      <circle r="6" fill="#b23b1e" fill-opacity="0.2"/>
+      <circle r="3" fill="#b23b1e"/>
+      <animateMotion dur="9s" repeatCount="indefinite"
+        path="M48 122 H462 C520 122, 536 86, 594 86"/>
+    </g>
+    <g>
+      <circle r="6" fill="#b23b1e" fill-opacity="0.2"/>
+      <circle r="3" fill="#b23b1e"/>
+      <animateMotion dur="9s" repeatCount="indefinite"
+        path="M48 122 H462 C520 122, 536 158, 594 158"/>
+    </g>
+
+    <!-- sequential nodes 00 -> 01 -> 02 -->
+    <g font-family="ui-monospace, Menlo, Consolas, monospace">
+      <g>
+        <circle cx="108" cy="122" r="6" fill="none" stroke="#b23b1e" stroke-width="1.4">
+          <animate attributeName="r" values="6;14" dur="2.4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.75;0" dur="2.4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="108" cy="122" r="6" fill="#b23b1e"/>
+        <text x="108" y="98" font-size="13" fill="#b23b1e" text-anchor="middle" letter-spacing="1.4">00 · START</text>
+        <text x="108" y="150" font-size="16" fill="#1d1c1a" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">Need</text>
+        <text x="108" y="172" font-size="12" fill="#5c5f66" text-anchor="middle">1 real task vs.</text>
+        <text x="108" y="188" font-size="12" fill="#5c5f66" text-anchor="middle">non-AI baseline</text>
+      </g>
+
+      <g>
+        <circle cx="282" cy="122" r="5.5" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.6"/>
+        <text x="282" y="98" font-size="12.5" fill="#5c5f66" text-anchor="middle" letter-spacing="1.2">01</text>
+        <text x="282" y="150" font-size="16" fill="#1d1c1a" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">Baseline</text>
+        <text x="282" y="172" font-size="12" fill="#5c5f66" text-anchor="middle">1 phone, offline run,</text>
+        <text x="282" y="188" font-size="12" fill="#5c5f66" text-anchor="middle">logged P95 &amp; RAM</text>
+      </g>
+
+      <g>
+        <circle cx="456" cy="122" r="5.5" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.6"/>
+        <text x="456" y="98" font-size="12.5" fill="#5c5f66" text-anchor="middle" letter-spacing="1.2">02</text>
+        <text x="456" y="150" font-size="16" fill="#1d1c1a" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif">Tune</text>
+        <text x="456" y="172" font-size="12" fill="#5c5f66" text-anchor="middle">swap models, measure</text>
+        <text x="456" y="188" font-size="12" fill="#5c5f66" text-anchor="middle">heat &amp; OS bottlenecks</text>
+      </g>
+    </g>
+
+    <!-- parallel milestone cards 03 & 04 -->
+    <g>
+      <rect x="594" y="54" width="274" height="64" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.4"/>
+      <text x="610" y="74" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#b23b1e" letter-spacing="1.2">03 · INTERACT</text>
+      <text x="610" y="94" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" fill="#1d1c1a">Real-world UX</text>
+      <text x="610" y="110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#5c5f66">mic/screen, cancel &amp; retry first</text>
+    </g>
+
+    <g>
+      <rect x="594" y="130" width="274" height="64" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.4"/>
+      <text x="610" y="150" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11" fill="#b23b1e" letter-spacing="1.2">04 · UPDATE</text>
+      <text x="610" y="170" font-family="Georgia, 'Times New Roman', serif" font-size="15.5" fill="#1d1c1a">Eval &amp; safe rollback</text>
+      <text x="610" y="186" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#5c5f66">canary one device, verify revert</text>
+    </g>
+
+    <text x="32" y="226" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">no calendar guesses — move forward only when the previous gate proves real value on hardware</text>
+
+    <!-- crop marks -->
+    <g fill="none" stroke="#c9c1b0" stroke-width="1.2">
+      <path d="M12 24 V12 H24"/><path d="M876 12 H888 V24"/>
+      <path d="M888 224 V236 H876"/><path d="M24 236 H12 V224"/>
+    </g>
+  </g>
+
+  <rect x="0.75" y="0.75" width="898.5" height="246.5" rx="10" fill="none" stroke="#c9c1b0" stroke-width="1.5"/>
+</svg>

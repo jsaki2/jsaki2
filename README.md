@@ -1,59 +1,64 @@
 <div align="center">
-  <img src="./assets/header-v2.svg" width="100%" alt="jsaki2 — Exploring a closed loop from Android OS and small models to interactive hardware and cloud fleet management" />
+  <img src="./assets/header-v3.svg" width="100%" alt="jsaki2 — Exploring how local sensing and small models make everyday outdoor and home devices more capable, offline and controllable" />
 </div>
 
-I'm filling in **Android OS, AP, EC, and BIOS** fundamentals first, then learning **on-device small models** and adapting them onto edge devices that interact directly with people — while exploring a **cloud management platform**, **interactive hardware design**, and **embodied intelligence** so these pieces close into a single loop.
+I'm exploring how local sensing and small models can make everyday tasks easier — reliably,
+offline, and under the user's control. People are pulled toward both active outdoor life and calmer
+home spaces, yet practical wearable and home edge systems still hit real hardware limits. I work
+from **Android OS, power, and thermal behaviour** up into swappable on-device models, using
+stronger LLMs as cross-layer leverage while measuring everything on hardware.
 
 <div align="center">
-  <img src="./assets/loop-v8.svg" width="100%" alt="A closed loop of four parts: Device and OS, On-device model, Hardware and embodied AI, Cloud management" />
+  <img src="./assets/loop-v9.svg" width="100%" alt="Two nested loops: a fast offline local interaction loop between human input and device runtime, inside a slow versioned evaluation and safe rollback loop" />
 </div>
 
-## Focus areas &amp; what I want to do next
+## Focus areas
 
 <table width="100%">
   <tr>
     <td width="50%" valign="top">
-      <b>01 · Android OS / AP / EC / BIOS</b> &nbsp;<code>now · reading</code><br/>
-      Filling in OS-level fundamentals: boot path (Qualcomm XBL/ABL), what the EC / BIOS handles, kernel &amp; drivers, power and thermal behaviour.
+      <b>01 · OS &amp; hardware constraints</b><br/>
+      Android / Linux scheduling, memory bandwidth contention, Thermal HAL, power states, and Qualcomm boot chains — dug into whenever real workloads expose a bottleneck.
     </td>
     <td width="50%" valign="top">
-      <b>02 · On-device small models</b> &nbsp;<code>next · building</code><br/>
-      Learning quantization and runtimes (LiteRT, llama.cpp, ONNX Runtime) to adapt small models onto edge devices that interact with people directly.
+      <b>02 · Swappable on-device models</b><br/>
+      Treating small models (Qwen, Gemma, LiteRT, ExecuTorch, llama.cpp) as replaceable components benchmarked on real devices for accuracy, P95 latency, energy, and heat.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <b>03 · Interactive hardware &amp; embodied AI</b> &nbsp;<code>direction</code><br/>
-      Studying hardware design for human interaction (voice, sensors, motion) and moving toward embodied intelligence.
+      <b>03 · Outdoor &amp; home interaction</b><br/>
+      Low-friction voice, sensor fusion, confirm / cancel / retry UX, and user-owned local memory for outdoor wearables, home spaces, and eventual safe actuators.
     </td>
     <td width="50%" valign="top">
-      <b>04 · Cloud management platform</b> &nbsp;<code>direction</code><br/>
-      Exploring the cloud side for fleet management, telemetry, evaluation, and model updates — closing the loop with devices in the field.
+      <b>04 · Versioned eval &amp; safe rollback</b><br/>
+      Opt-in failure replays, per-version metrics, single-device canary updates, and automatic revert rules when user experience degrades.
     </td>
   </tr>
 </table>
 
-## Starting from the bottom: the OS layer
+## System map
 
-An edge model is constrained by the device beneath it, so I'm working upward from boot, power, and kernel layers before scaling up to runtimes and interaction.
-
-<div align="center">
-  <img src="./assets/stack-v2.svg" width="100%" alt="Starting from the bottom: Silicon and power, Boot and firmware, Android OS and HAL, Inference runtime, to Model and interaction" />
-</div>
-
-## Rough order &amp; why now
+System layers are not a reading syllabus — I start from a measurable bottleneck on a device and trace downward into whichever layer owns it.
 
 <div align="center">
-  <img src="./assets/roadmap-v2.svg" width="100%" alt="Rough order: OS layer now, On-device model in 3 months, Interaction in 6 months, Cloud platform in 12 months" />
+  <img src="./assets/system-map.svg" width="100%" alt="System map separating the main Android AP execution path from optional low-power MCU or CHRE nodes and board-specific EC, BIOS, or Yocto Linux hardware" />
 </div>
 
-At the same time, stronger LLMs and AI-assisted development are dramatically speeding up how fast one person can learn and iterate across layers. This is still a rough, early idea that will keep changing, built on the conviction that advancing models and edge hardware will meaningfully reshape how people work and live.
+## Milestone roadmap
+
+<div align="center">
+  <img src="./assets/roadmap-v3.svg" width="100%" alt="Outcome-gated milestone roadmap: 00 Need, 01 Baseline, 02 Tune, then 03 Interact and 04 Update in parallel" />
+</div>
+
+Instead of guessing months, each step is gated by real evidence: start with **one concrete task** compared against a simple non-AI baseline (`00 Need`), build an offline reproducible baseline on a real phone (`01 Baseline`), tune OS scheduling and models only against observed bottlenecks (`02 Tune`), and then run real-world interaction UX (`03 Interact`) in parallel with versioned evaluation and rollback (`04 Update`). Moving toward dedicated low-power nodes or physical actuators comes later, only when a scene is proven, controllable, and clearly lighter for the person using it. Stronger LLMs speed up reading code, wiring adapters, and writing evals along the way — while thermal limits, ambient noise, and daily retention still have to be earned on real devices.
 
 ## Reading
 
 - [llama.cpp / ggml](https://github.com/ggml-org/llama.cpp) — quantization formats, mmap weight layout, and mobile CPU/GPU kernels
 - [ExecuTorch](https://pytorch.org/executorch/stable/) — delegate lowering, memory planning, and Qualcomm / XNNPACK backends
 - [Android Thermal HAL](https://source.android.com/docs/core/power/thermal-mitigation) — skin-temperature zones, throttling callbacks, and sustained workloads
+- [AOSP Context Hub (CHRE)](https://source.android.com/docs/core/interaction/contexthub) — always-on low-power sensor coprocessor architecture alongside the AP
 - [Perfetto](https://perfetto.dev/docs/) — system tracing across CPU frequency, GPU/NPU handoffs, and memory pressure
 - [LiteRT](https://ai.google.dev/edge/litert) — on-device runtime and hardware delegate integration on Android
 
