@@ -52,11 +52,3 @@ interesting part, and it's why I'd rather learn the whole loop than one link of 
 ## Reading
 
 llama.cpp's ggml backend · ExecuTorch delegate docs · Android thermal HAL · Perfetto beyond the basics
-
-## Why it's worth the time
-
-Models get better every few months, and they make the building itself faster — the loop shrinks as the
-tools improve. I'd rather be the person who understands the whole path than the one who only knows
-where to call the API.
-
-*This is still a rough sketch of a plan. It will change; that's the point of writing it down.*
