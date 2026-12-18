@@ -1,15 +1,17 @@
 <div align="center">
-  <img src="./assets/header-v3.svg" width="100%" alt="jsaki2 — Exploring how local sensing and small models make everyday outdoor and home devices more capable, offline and controllable" />
+  <img src="./assets/header-v4.svg" width="100%" alt="jsaki2 — Exploring local sensing, small models, and personal agents across outdoor, home, and work, offline and controllable" />
 </div>
 
-I'm exploring how local sensing and small models can make everyday tasks easier — reliably,
-offline, and under the user's control. People are pulled toward both active outdoor life and calmer
-home spaces, yet practical wearable and home edge systems still hit real hardware limits. I work
-from **Android OS, power, and thermal behaviour** up into swappable on-device models, using
-stronger LLMs as cross-layer leverage while measuring everything on hardware.
+I'm exploring how local sensing, small models, and personal agents can make everyday tasks easier —
+reliably, offline, and under the user's control. Across **active outdoor gear**, **calm home / XR
+spaces**, and **work** — where personal agents with user-owned local memory can clarify fuzzy
+requirements and coordinate agent-to-agent before bringing real decisions back to humans — the real
+bottleneck still lives close to the hardware. I work from **Android OS, power, and thermal
+behaviour** up into swappable on-device models, using stronger LLMs as cross-layer leverage while
+measuring everything on real devices.
 
 <div align="center">
-  <img src="./assets/loop-v9.svg" width="100%" alt="Two nested loops: a fast offline local interaction loop between human input and device runtime, inside a slow versioned evaluation and safe rollback loop" />
+  <img src="./assets/loop-v10.svg" width="100%" alt="Two nested loops: a fast offline local interaction loop across outdoor, home, and personal work agent handoffs, inside a slow versioned evaluation and safe rollback loop" />
 </div>
 
 ## Focus areas
@@ -27,8 +29,8 @@ stronger LLMs as cross-layer leverage while measuring everything on hardware.
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <b>03 · Outdoor &amp; home interaction</b><br/>
-      Low-friction voice, sensor fusion, confirm / cancel / retry UX, and user-owned local memory for outdoor wearables, home spaces, and eventual safe actuators.
+      <b>03 · Outdoor, home &amp; work interaction</b><br/>
+      Low-friction voice, sensor fusion, and cancel / retry UX for outdoor wearables and home / XR spaces, plus personal work agents with user-owned local memory that distill requirements and coordinate agent-to-agent (A2A) before escalating decisions to humans.
     </td>
     <td width="50%" valign="top">
       <b>04 · Versioned eval &amp; safe rollback</b><br/>
@@ -61,6 +63,7 @@ Instead of guessing months, each step is gated by real evidence: start with **on
 - [AOSP Context Hub (CHRE)](https://source.android.com/docs/core/interaction/contexthub) — always-on low-power sensor coprocessor architecture alongside the AP
 - [Perfetto](https://perfetto.dev/docs/) — system tracing across CPU frequency, GPU/NPU handoffs, and memory pressure
 - [LiteRT](https://ai.google.dev/edge/litert) — on-device runtime and hardware delegate integration on Android
+- [Agent2Agent (A2A) Protocol](https://github.com/a2aproject/A2A) — open protocol for opaque agent-to-agent task delegation and human-in-the-loop pauses
 
 ---
 

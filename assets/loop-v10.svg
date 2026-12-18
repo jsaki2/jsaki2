@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img"
-     aria-label="Two nested loops: a fast offline local interaction loop between human input and device runtime, inside a slow versioned evaluation and safe rollback loop">
+     aria-label="Two nested loops: a fast offline local interaction loop across outdoor, home, and personal work agent handoffs, inside a slow versioned evaluation and safe rollback loop">
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="0.7" y2="1">
       <stop offset="0%" stop-color="#f8f5ee"/>
@@ -77,7 +77,7 @@
       <text x="70" y="112" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#b23b1e" letter-spacing="1.4">01 · HUMAN &amp; ENVIRONMENT</text>
       <text x="70" y="139" font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="#1d1c1a">Real-world input &amp; feedback</text>
       <text x="70" y="162" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#4d4f55">voice · sensors · confirm / cancel / retry</text>
-      <text x="70" y="181" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">outdoor wearables · home &amp; XR spaces</text>
+      <text x="70" y="181" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">outdoor · home / XR · work agent handoff</text>
     </g>
 
     <!-- 02 · Device, OS & small model -->
@@ -86,7 +86,7 @@
       <text x="70" y="282" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#b23b1e" letter-spacing="1.4">02 · DEVICE, OS &amp; SMALL MODEL</text>
       <text x="70" y="309" font-family="Georgia, 'Times New Roman', serif" font-size="21" fill="#1d1c1a">Local sensing &amp; edge runtime</text>
       <text x="70" y="332" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#4d4f55">Android / Linux · thermal &amp; power · CHRE / MCU</text>
-      <text x="70" y="351" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">swappable models · deterministic safety path</text>
+      <text x="70" y="351" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">swappable models · private memory &amp; A2A</text>
     </g>
 
     <!-- 03 · Field telemetry & eval -->
