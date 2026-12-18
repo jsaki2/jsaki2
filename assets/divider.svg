@@ -1,24 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="46" viewBox="0 0 1200 46" role="img" aria-label="section divider">
-  <defs>
-    <linearGradient id="dl" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#5ee7ff" stop-opacity="0"/>
-      <stop offset="26%" stop-color="#5ee7ff" stop-opacity="0.55"/>
-      <stop offset="50%" stop-color="#8b7cff" stop-opacity="0.75"/>
-      <stop offset="74%" stop-color="#4ade80" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="dc" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#5ee7ff" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#5ee7ff" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <ellipse cx="600" cy="23" rx="120" ry="14" fill="url(#dc)" opacity="0.55"/>
-  <path d="M120 23 H1080" stroke="url(#dl)" stroke-width="1.2"/>
-  <path d="M540 23 H660" stroke="#8b7cff" stroke-opacity="0.5" stroke-width="1.2"/>
-  <circle cx="600" cy="23" r="3" fill="#5ee7ff">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="40" viewBox="0 0 1200 40" role="img" aria-label="section divider">
+  <style>
+    .line { stroke: #94a3b8; stroke-opacity: .55; }
+    .accent { stroke: #5ee7ff; stroke-opacity: .85; }
+    .dot { fill: #5ee7ff; }
+  </style>
+  <path class="line" d="M140 20 H520" stroke-width="1"/>
+  <path class="line" d="M680 20 H1060" stroke-width="1"/>
+  <path class="accent" d="M540 20 H660" stroke-width="1.2"/>
+  <circle class="dot" cx="600" cy="20" r="3">
     <animate attributeName="opacity" values="0.35;1;0.35" dur="4.5s" repeatCount="indefinite"/>
   </circle>
-  <circle cx="540" cy="23" r="1.8" fill="#8b7cff" opacity="0.7"/>
-  <circle cx="660" cy="23" r="1.8" fill="#8b7cff" opacity="0.7"/>
+  <circle class="dot" cx="540" cy="20" r="1.6" opacity="0.6"/>
+  <circle class="dot" cx="660" cy="20" r="1.6" opacity="0.6"/>
 </svg>
