@@ -6,7 +6,7 @@ fits, hardware that feels right, and a cloud side that keeps the fleet honest. S
 loop from the bottom up — operating system first, models second.
 
 <div align="center">
-  <img src="./assets/loop.svg" width="100%" alt="A loop: device and OS → on-device model → embodied hardware → cloud platform" />
+  <img src="./assets/loop.svg?v=2" width="100%" alt="A loop: device and OS → on-device model → embodied hardware → cloud platform" />
 </div>
 
 ## Where I'm starting: the OS layer
