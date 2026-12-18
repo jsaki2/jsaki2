@@ -20,44 +20,37 @@
 
     <!-- ── the travelling unit of work ─────────────────────────────
          drawn first, so the stations hide it while it is "inside" -->
-    <circle r="4" fill="#b23b1e">
+    <circle r="4.6" fill="#b23b1e">
       <animateMotion dur="9s" repeatCount="indefinite"
-        path="M220 113 H680 V317 H220 Z"/>
+        path="M210 113 H690 V317 H210 Z"/>
     </circle>
 
     <!-- ── legs of the loop ────────────────────────────────────── -->
     <g fill="none" stroke="#1d1c1a" stroke-width="1.5" stroke-linecap="round">
-      <path d="M412 113 H482" marker-end="url(#head)"/>
-      <path d="M680 182 V244" marker-end="url(#head)"/>
-      <path d="M488 317 H418" marker-end="url(#head)"/>
-      <path d="M220 244 V182" marker-end="url(#head)"/>
-    </g>
-
-    <g fill="none" stroke="#b23b1e" stroke-width="1.8" stroke-dasharray="6 14">
-      <path d="M412 113 H482"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.1s" repeatCount="indefinite"/></path>
-      <path d="M680 182 V244"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="0.8s" repeatCount="indefinite"/></path>
-      <path d="M488 317 H418"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.1s" repeatCount="indefinite"/></path>
-      <path d="M220 244 V182"><animate attributeName="stroke-dashoffset" from="20" to="0" dur="0.8s" repeatCount="indefinite"/></path>
+      <path d="M392 113 H502" marker-end="url(#head)"/>
+      <path d="M690 182 V244" marker-end="url(#head)"/>
+      <path d="M508 317 H398" marker-end="url(#head)"/>
+      <path d="M210 244 V182" marker-end="url(#head)"/>
     </g>
 
     <!-- what travels on each leg -->
-    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5" fill="#5c5f66" letter-spacing="0.4">
-      <text x="446" y="105" text-anchor="middle">runtime</text>
-      <text x="694" y="212">latency</text>
-      <text x="446" y="333" text-anchor="middle">telemetry</text>
-      <text x="206" y="212" text-anchor="end">rollout</text>
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#5c5f66" letter-spacing="0.4">
+      <text x="450" y="103" text-anchor="middle">runtime</text>
+      <text x="704" y="212">latency</text>
+      <text x="450" y="335" text-anchor="middle">telemetry</text>
+      <text x="196" y="212" text-anchor="end">rollout</text>
     </g>
 
     <!-- ── stations ────────────────────────────────────────────── -->
     <g font-family="ui-monospace, Menlo, Consolas, monospace">
       <!-- 01 -->
       <g>
-        <rect x="30" y="46" width="380" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+        <rect x="30" y="46" width="360" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
         <text x="50" y="76" font-size="13" fill="#b23b1e" letter-spacing="1.6">01 · FOUNDATION</text>
         <text x="50" y="110" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">Device &amp; OS</text>
         <text x="50" y="140" font-size="15" fill="#4d4f55">Android OS · AP · EC · BIOS</text>
         <text x="50" y="163" font-size="15" fill="#5c5f66">kernel · drivers · boot · power</text>
-        <circle cx="386" cy="70" r="3.6" fill="#b23b1e">
+        <circle cx="366" cy="70" r="3.6" fill="#b23b1e">
           <animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" repeatCount="indefinite"/>
         </circle>
         <!-- you are here -->
@@ -69,11 +62,11 @@
 
       <!-- 02 -->
       <g>
-        <rect x="490" y="46" width="380" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
-        <text x="510" y="76" font-size="13" fill="#b23b1e" letter-spacing="1.6">02 · INTELLIGENCE</text>
-        <text x="510" y="110" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">On-device model</text>
-        <text x="510" y="140" font-size="15" fill="#4d4f55">small models · int4 · KV budget</text>
-        <text x="510" y="163" font-size="15" fill="#5c5f66">NPU delegate · token streaming</text>
+        <rect x="510" y="46" width="360" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+        <text x="530" y="76" font-size="13" fill="#b23b1e" letter-spacing="1.6">02 · INTELLIGENCE</text>
+        <text x="530" y="110" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">On-device model</text>
+        <text x="530" y="140" font-size="15" fill="#4d4f55">small models · int4 · KV budget</text>
+        <text x="530" y="163" font-size="15" fill="#5c5f66">NPU delegate · token streaming</text>
         <circle cx="846" cy="70" r="3.6" fill="#b23b1e">
           <animate attributeName="opacity" values="1;0.25;1" dur="3.7s" repeatCount="indefinite"/>
         </circle>
@@ -81,11 +74,11 @@
 
       <!-- 03 -->
       <g>
-        <rect x="490" y="250" width="380" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
-        <text x="510" y="280" font-size="13" fill="#b23b1e" letter-spacing="1.6">03 · INTERACTION</text>
-        <text x="510" y="314" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">Embodied hardware</text>
-        <text x="510" y="344" font-size="15" fill="#4d4f55">sensors · voice · motion</text>
-        <text x="510" y="367" font-size="15" fill="#5c5f66">the part a person touches</text>
+        <rect x="510" y="250" width="360" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+        <text x="530" y="280" font-size="13" fill="#b23b1e" letter-spacing="1.6">03 · INTERACTION</text>
+        <text x="530" y="314" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">Embodied hardware</text>
+        <text x="530" y="344" font-size="15" fill="#4d4f55">sensors · voice · motion</text>
+        <text x="530" y="367" font-size="15" fill="#5c5f66">the part a person touches</text>
         <circle cx="846" cy="274" r="3.6" fill="#b23b1e">
           <animate attributeName="opacity" values="0.4;1;0.4" dur="2.9s" repeatCount="indefinite"/>
         </circle>
@@ -93,12 +86,12 @@
 
       <!-- 04 -->
       <g>
-        <rect x="30" y="250" width="380" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+        <rect x="30" y="250" width="360" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
         <text x="50" y="280" font-size="13" fill="#b23b1e" letter-spacing="1.6">04 · PLATFORM</text>
         <text x="50" y="314" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">Cloud management</text>
         <text x="50" y="344" font-size="15" fill="#4d4f55">fleet · telemetry · evaluation</text>
         <text x="50" y="367" font-size="15" fill="#5c5f66">rollout back down to devices</text>
-        <circle cx="386" cy="274" r="3.6" fill="#b23b1e">
+        <circle cx="366" cy="274" r="3.6" fill="#b23b1e">
           <animate attributeName="opacity" values="1;0.4;1" dur="3.4s" repeatCount="indefinite"/>
         </circle>
       </g>
@@ -113,7 +106,6 @@
     <!-- ── captions ────────────────────────────────────────────── -->
     <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">
       <text x="30" y="418" fill="#5c5f66">each part constrains the next — reading the OS layer first, then the models</text>
-      <text x="870" y="418" text-anchor="end" fill="#b23b1e">rough idea · still changing</text>
     </g>
 
 

@@ -7,23 +7,14 @@ fits, hardware that feels right, and a cloud side that keeps the fleet honest. S
 The arithmetic behind this lives at [jsaki2.github.io](https://jsaki2.github.io): weights, KV cache, decode speed and time to first token for a phone.
 
 <div align="center">
-  <img src="./assets/loop-v5.svg" width="100%" alt="A loop: device and OS → on-device model → embodied hardware → cloud platform" />
+  <img src="./assets/loop-v6.svg" width="100%" alt="A loop: device and OS → on-device model → embodied hardware → cloud platform" />
 </div>
 
 ## Where I'm starting: the OS layer
 
-A model is only as good as what it runs on. I'm filling in the layers underneath an Android device —
-Android OS on the AP, bootloader (XBL/ABL), EC / BIOS where the device has them, kernel and drivers,
-power and thermal behaviour — so the inference path stops being a black box.
-
-## The four parts
-
-- **Device &amp; OS** — Android OS on the AP, bootloader (XBL/ABL), EC / BIOS where present, kernel,
-  drivers, power.
-- **On-device model** — small models that fit: quantization, KV-cache budget, NPU / GPU delegates,
-  token streaming into the UI.
-- **Embodied hardware** — sensors, voice, motion, the physical gestures of a conversation.
-- **Cloud management** — fleet, telemetry, evaluation, and rolling models back down to devices.
+I'm filling in the layers underneath an Android device — Android OS on the AP, bootloader
+(Qualcomm XBL/ABL), EC / BIOS where the device has them, kernel and drivers, power and thermal
+behaviour — so the inference path stops being a black box.
 
 ## What I want to build
 
