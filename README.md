@@ -21,11 +21,8 @@
 </p>
 
 <p align="center">
-  <sub>Quantized models that run offline, stream into Compose UI without dropping a frame,<br/>
-  and stay inside a phone's memory, power and thermal budget.</sub>
+  <sub>Offline-first Android, with the inference stack underneath it.</sub>
 </p>
-
-<br/>
 
 <div align="center">
   <a href="https://jsaki2.github.io">
