@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="356" viewBox="0 0 900 356" role="img"
-     aria-label="Bottom-up stack from silicon and power, boot and firmware, Android OS and HAL, inference runtime, to model and UI">
+     aria-label="Starting from the bottom: Silicon and power, Boot and firmware, Android OS and HAL, Inference runtime, to Model and interaction">
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="0.7" y2="1">
       <stop offset="0%" stop-color="#f8f5ee"/>
@@ -19,20 +19,24 @@
     <rect width="900" height="356" fill="url(#grid)"/>
 
     <text x="32" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5"
-          fill="#b23b1e" letter-spacing="1.6">BOTTOM-UP STACK — FROM SILICON BRING-UP TO ON-DEVICE TOKENS</text>
+          fill="#b23b1e" letter-spacing="1.6">BOTTOM-UP PATH — FILL IN OS FUNDAMENTALS FIRST, THEN MOVE TO MODELS</text>
 
-    <!-- upward spine -->
+    <!-- upward spine + animated halo bead -->
     <path d="M42 296 V66" fill="none" stroke="#b23b1e" stroke-width="1.5" marker-end="url(#up-head)"/>
-    <circle r="3.8" fill="#b23b1e">
-      <animateMotion dur="7s" repeatCount="indefinite" path="M42 296 V66"/>
-    </circle>
+    <g>
+      <circle r="8" fill="#b23b1e" fill-opacity="0.22">
+        <animate attributeName="r" values="7;10;7" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="3.8" fill="#b23b1e"/>
+      <animateMotion dur="6s" repeatCount="indefinite" path="M42 296 V66"/>
+    </g>
 
-    <!-- layer 5: Model & UI -->
+    <!-- layer 5: Model & interaction -->
     <g>
       <rect x="62" y="54" width="806" height="44" rx="4" fill="#f8f5ee" stroke="#c9c1b0" stroke-width="1.2"/>
-      <text x="80" y="81" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d1c1a">Model &amp; UI</text>
+      <text x="80" y="81" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d1c1a">Model &amp; interaction</text>
       <line x1="278" y1="64" x2="278" y2="88" stroke="#d5cdbd" stroke-width="1"/>
-      <text x="294" y="80" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#4d4f55">int4 / int8 · KV budget · local RAG · Compose</text>
+      <text x="294" y="80" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#4d4f55">small models · int4 / int8 · local RAG · UI</text>
       <rect x="736" y="65" width="118" height="22" rx="3" fill="#efeade" stroke="#c9c1b0" stroke-width="1"/>
       <text x="795" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="11.5" fill="#5c5f66">EXPERIMENTING</text>
     </g>
@@ -50,7 +54,9 @@
     <!-- layer 3: Android OS & HAL (active) -->
     <g>
       <rect x="62" y="162" width="806" height="44" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
-      <rect x="62" y="162" width="4" height="44" rx="2" fill="#b23b1e"/>
+      <rect x="62" y="162" width="4" height="44" rx="2" fill="#b23b1e">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
+      </rect>
       <text x="80" y="189" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d1c1a">Android OS &amp; HAL</text>
       <line x1="278" y1="172" x2="278" y2="196" stroke="#d5cdbd" stroke-width="1"/>
       <text x="294" y="188" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#4d4f55">Linux kernel · drivers · Thermal HAL · Perfetto</text>
@@ -61,7 +67,9 @@
     <!-- layer 2: Boot & firmware (active) -->
     <g>
       <rect x="62" y="216" width="806" height="44" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
-      <rect x="62" y="216" width="4" height="44" rx="2" fill="#b23b1e"/>
+      <rect x="62" y="216" width="4" height="44" rx="2" fill="#b23b1e">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
+      </rect>
       <text x="80" y="243" font-family="Georgia, 'Times New Roman', serif" font-size="16" fill="#1d1c1a">Boot &amp; firmware</text>
       <line x1="278" y1="226" x2="278" y2="250" stroke="#d5cdbd" stroke-width="1"/>
       <text x="294" y="242" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" fill="#4d4f55">PBL → Qualcomm XBL / ABL · TrustZone · bring-up</text>
@@ -80,10 +88,10 @@
     </g>
 
     <!-- bottom caption -->
-    <text x="62" y="336" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">working bottom-up — understand power, boot and kernel before trusting a runtime number</text>
+    <text x="62" y="336" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" fill="#5c5f66">starting from the bottom — fill in OS fundamentals first, then move up to models</text>
 
     <!-- crop marks -->
-    <g stroke="#c9c1b0" stroke-width="1.2" fill="none">
+    <g fill="none" stroke="#c9c1b0" stroke-width="1.2">
       <path d="M12 24 V12 H24"/><path d="M876 12 H888 V24"/>
       <path d="M888 332 V344 H876"/><path d="M24 344 H12 V332"/>
     </g>

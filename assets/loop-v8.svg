@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="440" viewBox="0 0 900 440" role="img"
-     aria-label="A loop of four parts: device and OS, on-device model, embodied hardware, cloud management">
+     aria-label="A closed loop of four parts: Device and OS, On-device model, Hardware and embodied AI, Cloud management">
   <defs>
     <linearGradient id="paper" x1="0" y1="0" x2="0.7" y2="1">
       <stop offset="0%" stop-color="#f8f5ee"/>
@@ -18,12 +18,16 @@
     <rect width="900" height="440" fill="url(#paper)"/>
     <rect width="900" height="440" fill="url(#grid)"/>
 
-    <!-- ── the travelling unit of work ─────────────────────────────
-         drawn first, so the stations hide it while it is "inside" -->
-    <circle r="4.6" fill="#b23b1e">
-      <animateMotion dur="9s" repeatCount="indefinite"
+    <!-- ── travelling signal along the loop ─────────────────────
+         drawn first, so stations hide it while it passes inside -->
+    <g>
+      <circle r="10" fill="#b23b1e" fill-opacity="0.22">
+        <animate attributeName="r" values="8;13;8" dur="1.6s" repeatCount="indefinite"/>
+      </circle>
+      <circle r="4.8" fill="#b23b1e"/>
+      <animateMotion dur="10s" repeatCount="indefinite"
         path="M210 113 H690 V317 H210 Z"/>
-    </circle>
+    </g>
 
     <!-- ── legs of the loop ────────────────────────────────────── -->
     <g fill="none" stroke="#1d1c1a" stroke-width="1.5" stroke-linecap="round">
@@ -33,7 +37,7 @@
       <path d="M210 244 V182" marker-end="url(#head)"/>
     </g>
 
-    <!-- what travels on each leg -->
+    <!-- leg labels -->
     <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" fill="#5c5f66" letter-spacing="0.4">
       <text x="450" y="103" text-anchor="middle">runtime</text>
       <text x="704" y="212">latency</text>
@@ -46,15 +50,21 @@
       <!-- 01 -->
       <g>
         <rect x="30" y="46" width="360" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+        <rect x="30" y="46" width="360" height="134" rx="4" fill="none" stroke="#b23b1e" stroke-width="2.2">
+          <animate attributeName="stroke-opacity" values="0.9;0.9;0;0;0;0.9"
+                   keyTimes="0;0.12;0.18;0.88;0.94;1" dur="10s" repeatCount="indefinite"/>
+        </rect>
         <text x="50" y="76" font-size="13" fill="#b23b1e" letter-spacing="1.6">01 · FOUNDATION</text>
         <text x="50" y="110" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">Device &amp; OS</text>
         <text x="50" y="140" font-size="15" fill="#4d4f55">Android OS · AP · EC · BIOS</text>
-        <text x="50" y="163" font-size="15" fill="#5c5f66">kernel · drivers · boot · power</text>
-        <circle cx="366" cy="70" r="3.6" fill="#b23b1e">
-          <animate attributeName="opacity" values="0.25;1;0.25" dur="3.2s" repeatCount="indefinite"/>
+        <text x="50" y="163" font-size="15" fill="#5c5f66">kernel · boot · drivers · power</text>
+        <circle cx="366" cy="70" r="4" fill="none" stroke="#b23b1e" stroke-width="1.3">
+          <animate attributeName="r" values="4;10" dur="2.4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.75;0" dur="2.4s" repeatCount="indefinite"/>
         </circle>
+        <circle cx="366" cy="70" r="3.6" fill="#b23b1e"/>
         <!-- you are here -->
-        <g font-family="ui-monospace, Menlo, Consolas, monospace">
+        <g>
           <path d="M30 40 H58" stroke="#b23b1e" stroke-width="2"/>
           <text x="64" y="44" font-size="12" fill="#b23b1e" letter-spacing="1.4">NOW</text>
         </g>
@@ -63,52 +73,65 @@
       <!-- 02 -->
       <g>
         <rect x="510" y="46" width="360" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+        <rect x="510" y="46" width="360" height="134" rx="4" fill="none" stroke="#b23b1e" stroke-width="2.2">
+          <animate attributeName="stroke-opacity" values="0;0;0.9;0.9;0;0"
+                   keyTimes="0;0.21;0.27;0.41;0.47;1" dur="10s" repeatCount="indefinite"/>
+        </rect>
         <text x="530" y="76" font-size="13" fill="#b23b1e" letter-spacing="1.6">02 · INTELLIGENCE</text>
         <text x="530" y="110" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">On-device model</text>
-        <text x="530" y="140" font-size="15" fill="#4d4f55">small models · int4 · KV budget</text>
-        <text x="530" y="163" font-size="15" fill="#5c5f66">NPU delegate · token streaming</text>
-        <circle cx="846" cy="70" r="3.6" fill="#b23b1e">
-          <animate attributeName="opacity" values="1;0.25;1" dur="3.7s" repeatCount="indefinite"/>
+        <text x="530" y="140" font-size="15" fill="#4d4f55">small models · quantization</text>
+        <text x="530" y="163" font-size="15" fill="#5c5f66">adapting models to edge devices</text>
+        <circle cx="846" cy="70" r="3.6" fill="#b23b1e" opacity="0.35">
+          <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25"
+                   keyTimes="0;0.21;0.27;0.41;0.47;1" dur="10s" repeatCount="indefinite"/>
         </circle>
       </g>
 
       <!-- 03 -->
       <g>
         <rect x="510" y="250" width="360" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+        <rect x="510" y="250" width="360" height="134" rx="4" fill="none" stroke="#b23b1e" stroke-width="2.2">
+          <animate attributeName="stroke-opacity" values="0;0;0.9;0.9;0;0"
+                   keyTimes="0;0.44;0.49;0.62;0.68;1" dur="10s" repeatCount="indefinite"/>
+        </rect>
         <text x="530" y="280" font-size="13" fill="#b23b1e" letter-spacing="1.6">03 · INTERACTION</text>
-        <text x="530" y="314" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">Embodied hardware</text>
-        <text x="530" y="344" font-size="15" fill="#4d4f55">sensors · voice · motion</text>
-        <text x="530" y="367" font-size="15" fill="#5c5f66">the part a person touches</text>
-        <circle cx="846" cy="274" r="3.6" fill="#b23b1e">
-          <animate attributeName="opacity" values="0.4;1;0.4" dur="2.9s" repeatCount="indefinite"/>
+        <text x="530" y="314" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">Hardware &amp; embodied AI</text>
+        <text x="530" y="344" font-size="15" fill="#4d4f55">sensors · voice · interaction</text>
+        <text x="530" y="367" font-size="15" fill="#5c5f66">intelligent devices people use</text>
+        <circle cx="846" cy="274" r="3.6" fill="#b23b1e" opacity="0.35">
+          <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25"
+                   keyTimes="0;0.44;0.49;0.62;0.68;1" dur="10s" repeatCount="indefinite"/>
         </circle>
       </g>
 
       <!-- 04 -->
       <g>
         <rect x="30" y="250" width="360" height="134" rx="4" fill="#f8f5ee" stroke="#1d1c1a" stroke-width="1.5"/>
+        <rect x="30" y="250" width="360" height="134" rx="4" fill="none" stroke="#b23b1e" stroke-width="2.2">
+          <animate attributeName="stroke-opacity" values="0;0;0.9;0.9;0;0"
+                   keyTimes="0;0.71;0.77;0.90;0.95;1" dur="10s" repeatCount="indefinite"/>
+        </rect>
         <text x="50" y="280" font-size="13" fill="#b23b1e" letter-spacing="1.6">04 · PLATFORM</text>
         <text x="50" y="314" font-size="25" fill="#1d1c1a" font-family="Georgia, 'Times New Roman', serif">Cloud management</text>
-        <text x="50" y="344" font-size="15" fill="#4d4f55">fleet · telemetry · evaluation</text>
-        <text x="50" y="367" font-size="15" fill="#5c5f66">rollout back down to devices</text>
-        <circle cx="366" cy="274" r="3.6" fill="#b23b1e">
-          <animate attributeName="opacity" values="1;0.4;1" dur="3.4s" repeatCount="indefinite"/>
+        <text x="50" y="344" font-size="15" fill="#4d4f55">fleet · telemetry · updates</text>
+        <text x="50" y="367" font-size="15" fill="#5c5f66">closing the loop back to devices</text>
+        <circle cx="366" cy="274" r="3.6" fill="#b23b1e" opacity="0.35">
+          <animate attributeName="opacity" values="0.25;0.25;1;1;0.25;0.25"
+                   keyTimes="0;0.71;0.77;0.90;0.95;1" dur="10s" repeatCount="indefinite"/>
         </circle>
       </g>
     </g>
 
-    <!-- crop marks: a printed sheet, not a widget -->
+    <!-- crop marks -->
     <g fill="none" stroke="#c9c1b0" stroke-width="1.2">
       <path d="M12 26 V12 H26"/><path d="M874 12 h14 v14"/>
       <path d="M888 414 v14 h-14"/><path d="M26 428 H12 v-14"/>
     </g>
 
-    <!-- ── captions ────────────────────────────────────────────── -->
-    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14">
-      <text x="30" y="418" fill="#5c5f66">each part constrains the next — reading the OS layer first, then the models</text>
+    <!-- caption -->
+    <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13.5">
+      <text x="30" y="418" fill="#5c5f66">rough early loop — still evolving, accelerated by stronger LLM dev tools</text>
     </g>
-
-
   </g>
 
   <rect x="0.75" y="0.75" width="898.5" height="438.5" rx="10" fill="none" stroke="#c9c1b0" stroke-width="1.5"/>
