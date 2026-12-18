@@ -26,6 +26,15 @@ direction rather than current deliverables:
 - A cloud platform that manages a fleet of them: staged rollout, telemetry, evaluation, rollback.
 - Hardware for that interaction, and eventually something closer to embodied intelligence.
 
+## Rough order
+
+Not a schedule — the order I'd have to do it in, so each step produces something I can show
+rather than a topic I've read about.
+
+<div align="center">
+  <img src="./assets/roadmap.svg" width="100%" alt="Rough order: OS layer now, on-device model in about 3 months, interaction in 6, platform in 12" />
+</div>
+
 These constrain each other: model size decides the hardware, the hardware sets the thermal
 envelope, and the thermal envelope limits what the cloud can push down.
 
@@ -55,3 +64,5 @@ Assumes LPDDR5X (51 GB/s) at 55 % efficiency, 45 TOPS NPU at 35 % utilisation + 
 ## Reading
 
 llama.cpp's ggml backend · ExecuTorch delegate docs · Android thermal HAL · Perfetto beyond the basics
+
+If you're further along on any of this, or you've hit the same wall, [email me](mailto:ahuwxyj@gmail.com).
