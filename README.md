@@ -24,12 +24,31 @@
   <sub>Offline-first Android, with the inference stack underneath it.</sub>
 </p>
 
+## Lab
+
+What fits a 12 GB phone, and how fast it actually decodes. Roofline estimate — weights are
+exact, decode assumes a memory-bandwidth-bound kernel at 55 % efficiency (LPDDR5X, 51 GB/s),
+KV cache in fp16 with 28 layers × 8 KV heads × 128 head-dim, 3 GB reserved for the OS.
+
 <div align="center">
-  <a href="https://jsaki2.github.io">
-    <img src="./assets/lab-preview.png" width="100%" alt="The lab: dial in parameters, context, precision and bandwidth to see whether a model fits a phone" />
-  </a>
-  <sub><a href="https://jsaki2.github.io"><b>jsaki2.github.io</b></a> — command palette <code>⌘K</code>, terminal, stack filter</sub>
+  <img src="./assets/roofline.svg" width="100%" alt="Decode throughput by model and precision at 51 GB/s" />
 </div>
+
+| Model | Precision | Context | Resident | Decode | First token |
+| :-- | :-- | --: | --: | --: | --: |
+| 0.5B | `int4` | 2 048 | 0.88 GB | **31.7 tok/s** | 0.18 s |
+| 3B | `int4` | 4 096 | 2.37 GB | **11.8 tok/s** | 1.61 s |
+| 3B | `int8` | 4 096 | 3.87 GB | 7.2 tok/s | 1.61 s |
+| 7B | `int4` | 4 096 | 4.37 GB | 6.4 tok/s | 3.69 s |
+| 7B | `int4` | 8 192 | 4.84 GB | 5.8 tok/s | 7.33 s |
+
+The two numbers that decide the product: **decode ≈ bandwidth × efficiency ÷ resident bytes**,
+and **first token ≈ context ÷ prefill rate**. 7B at 4K is ~3× slower to answer than 3B at 4K,
+most of it before the first token — that gap is where the UX lives.
+
+<sub>These numbers come from the same model that runs live at <a href="https://jsaki2.github.io/#lab">jsaki2.github.io</a>, where you can change parameters, context, precision, bandwidth and device memory and watch it recompute.</sub>
+
+---
 
 ## Focus
 
