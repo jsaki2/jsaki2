@@ -1,15 +1,21 @@
-<!--
-  jsaki2 · GitHub profile README
-  Theme: Android × on-device AI
-  Live site: https://jsaki2.github.io
-  Personalise: grep "@@CONFIG@@"
--->
+<!-- jsaki2 · profile README — content-first, minimal chrome
+     Live lab: https://jsaki2.github.io     Personalise: grep "@@CONFIG@@" -->
 
 <div align="center">
   <a href="https://jsaki2.github.io">
-    <img src="./assets/hero.svg" width="100%" alt="jsaki2 — Android · on-device AI · edge inference" />
+    <img src="./assets/nameplate.svg" width="100%" alt="jsaki2 — Android · on-device AI · edge inference" />
   </a>
 </div>
+
+Android engineer. I build apps and the inference stack underneath them: quantized models that
+run offline, stream into Compose UI at 60 fps, and stay inside a phone's memory, power and
+thermal budget.
+
+- 🔭 **Now** — local LLM inference on flagship NPUs, edge RAG over personal notes
+- ⚙️ **Ship** — LiteRT / ONNX Runtime / llama.cpp backends, int4–int8 quantization, KV-cache budgeting
+- 🧪 **Measure** — Perfetto traces and eval harnesses; a release is a number, not an opinion
+- 🌐 **Try it** — [jsaki2.github.io](https://jsaki2.github.io): an interactive inference-budget lab, no cloud involved
+- 💬 **Ask me about** — Android platform internals, on-device inference budgets, token streaming into Compose
 
 <p align="center">
   <img alt="Android" src="https://img.shields.io/badge/Android-3DDC84?style=flat-square&logo=android&logoColor=06131f" />
@@ -21,51 +27,17 @@
 </p>
 
 <p align="center">
-  <sub>Offline-first Android, with the inference stack underneath it.</sub>
+  <img height="150" alt="GitHub stats" src="https://github-readme-stats.vercel.app/api?username=jsaki2&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&bg_color=0B1222&title_color=8FC9FF&text_color=C9D7EE&icon_color=4ADE80" />
+  <img height="150" alt="Top languages" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jsaki2&layout=compact&hide_border=true&bg_color=0B1222&title_color=8FC9FF&text_color=C9D7EE" />
 </p>
 
-## Lab · on-device inference budget
+<!-- ── Selected work ────────────────────────────────────────────────
+     Fill this in once repos are public: swap <repo> for the repo name.
 
-What fits a 12 GB phone, and how fast it actually decodes. Roofline estimate — weights are
-exact, decode assumes a memory-bandwidth-bound kernel at 55 % efficiency (LPDDR5X, 51 GB/s),
-KV cache in fp16 with 28 layers × 8 KV heads × 128 head-dim, 3 GB reserved for the OS.
-
-<div align="center">
-  <img src="./assets/roofline.svg" width="100%" alt="Decode throughput by model and precision at 51 GB/s" />
-</div>
-
-| Model | Precision | Context | Resident | Decode | First token |
-| :-- | :-- | --: | --: | --: | --: |
-| 0.5B | `int4` | 2 048 | 0.88 GB | **31.7 tok/s** | 0.18 s |
-| 3B | `int4` | 4 096 | 2.37 GB | **11.8 tok/s** | 1.61 s |
-| 3B | `int8` | 4 096 | 3.87 GB | 7.2 tok/s | 1.61 s |
-| 7B | `int4` | 4 096 | 4.37 GB | 6.4 tok/s | 3.69 s |
-| 7B | `int4` | 8 192 | 4.84 GB | 5.8 tok/s | 7.33 s |
-
-The two numbers that decide the product: **decode ≈ bandwidth × efficiency ÷ resident bytes**,
-and **first token ≈ context ÷ prefill rate**. 7B at 4K is ~3× slower to answer than 3B at 4K,
-most of it before the first token — that gap is where the UX lives.
-
-<sub>These numbers come from the same model that runs live at <a href="https://jsaki2.github.io/#lab">jsaki2.github.io</a>, where you can change parameters, context, precision, bandwidth and device memory and watch it recompute.</sub>
-
----
-
-## Focus
-
-**Android platform** — `Kotlin` · `Jetpack Compose` · `AOSP`<br/>
-Compose surfaces held to a frame budget. Coroutines/Flow architectures that survive
-process death. Comfortable below the app layer: Binder, HAL, power and thermal behaviour.
-
-**On-device inference** — `LiteRT` · `ONNX Runtime` · `llama.cpp`<br/>
-int4/int8 quantization and KV-cache sizing, warm starts instead of cold ones, NPU/GPU
-delegates chosen by measurement. Token streaming into UI with cancellation and backpressure.
-
-**Measurement & tooling** — `Perfetto` · `eval harnesses` · `agent workflows`<br/>
-Latency and memory budgets tracked per build, eval harnesses so a release is a number and
-not an opinion, and small sharp tools that shorten the loop.
-
-
-## Details
+<a href="https://github.com/jsaki2/<repo>">
+  <img align="center" src="https://github-readme-stats.vercel.app/api/pin/?username=jsaki2&repo=<repo>&bg_color=0B1222&title_color=8FC9FF&text_color=C9D7EE&icon_color=4ADE80&hide_border=true" />
+</a>
+-->
 
 <details>
 <summary><b>Stack</b></summary>
@@ -83,31 +55,8 @@ not an opinion, and small sharp tools that shorten the loop.
 
 </details>
 
-<details>
-<summary><b>Principles</b></summary>
-
-<br/>
-
-```
-01  offline by default        the network is an optimisation, never a dependency
-02  measure on the device     desktop benchmarks lie about phones
-03  latency is a feature      time to first token beats total throughput
-04  small models, sharp tools a well-fed 3B beats a starved 70B
-05  privacy is architecture   data that never leaves the device cannot leak
-```
-
-</details>
-
-
-<!-- uncomment once public repos exist: stats cards light up
-<div align="center">
-  <img height="150" src="https://github-readme-stats.vercel.app/api?username=jsaki2&show_icons=true&hide_border=true&theme=tokyonight&count_private=true" alt="stats" />
-  <img height="150" src="https://github-readme-stats.vercel.app/api/top-langs/?username=jsaki2&layout=compact&hide_border=true&theme=tokyonight" alt="top languages" />
-</div>
--->
-
-<div align="center">
-  <a href="https://jsaki2.github.io"><img src="https://img.shields.io/badge/Live_profile-jsaki2.github.io-0b1222?style=flat-square&logo=githubpages&logoColor=4ade80" alt="live profile" /></a>
-  <a href="https://github.com/jsaki2?tab=repositories"><img src="https://img.shields.io/badge/Repositories-0b1222?style=flat-square&logo=github&logoColor=5EE7FF" alt="repositories" /></a>
-  <a href="mailto:jsaki2@users.noreply.github.com"><img src="https://img.shields.io/badge/Email-0b1222?style=flat-square&logo=maildotru&logoColor=8B7CFF" alt="email" /></a>
-</div>
+<!-- @@CONFIG@@ links -->
+<p align="center">
+  <a href="https://jsaki2.github.io"><img src="https://img.shields.io/badge/Live_lab-jsaki2.github.io-0B1222?style=flat-square&logo=githubpages&logoColor=4ade80" alt="live lab" /></a>
+  <a href="mailto:jsaki2@users.noreply.github.com"><img src="https://img.shields.io/badge/Email-0B1222?style=flat-square&logo=maildotru&logoColor=8fc9ff" alt="email" /></a>
+</p>
