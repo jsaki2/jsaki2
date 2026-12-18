@@ -26,7 +26,7 @@
 ## System loop
 
 <div align="center">
-  <img src="./assets/loop-v11.svg" width="100%" alt="Two loops: a fast offline local interaction loop across outdoor, home, and work inside a slow versioned evaluation and rollback cycle" />
+  <img src="./assets/loop-v12.svg" width="100%" alt="Two coupled loops bridged by the edge device: a fast offline human-device interaction loop on the left and a slow versioned evaluation and rollback loop on the right" />
 </div>
 
 ## Stack
