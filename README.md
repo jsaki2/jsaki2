@@ -1,69 +1,59 @@
 <div align="center">
-  <img src="./assets/header-v4.svg" width="100%" alt="jsaki2 — Exploring local sensing, small models, and personal agents across outdoor, home, and work, offline and controllable" />
+  <img src="./assets/banner-v5.svg" width="100%" alt="jsaki2 — Local sensing, swappable small models, and personal agents for outdoor, home, and work, offline and controllable" />
 </div>
 
-I'm exploring how local sensing, small models, and personal agents can make everyday tasks easier —
-reliably, offline, and under the user's control. Across **active outdoor gear**, **calm home / XR
-spaces**, and **work** — where personal agents with user-owned local memory can clarify fuzzy
-requirements and coordinate agent-to-agent before bringing real decisions back to humans — the real
-bottleneck still lives close to the hardware. I work from **Android OS, power, and thermal
-behaviour** up into swappable on-device models, using stronger LLMs as cross-layer leverage while
-measuring everything on real devices.
+> Building toward practical edge devices and personal agents — grounded in Android OS, power, and thermal limits, verified on real hardware.
 
-<div align="center">
-  <img src="./assets/loop-v10.svg" width="100%" alt="Two nested loops: a fast offline local interaction loop across outdoor, home, and personal work agent handoffs, inside a slow versioned evaluation and safe rollback loop" />
-</div>
-
-## Focus areas
+## Scenarios
 
 <table width="100%">
   <tr>
-    <td width="50%" valign="top">
-      <b>01 · OS &amp; hardware constraints</b><br/>
-      Android / Linux scheduling, memory bandwidth contention, Thermal HAL, power states, and Qualcomm boot chains — dug into whenever real workloads expose a bottleneck.
+    <td width="33%" valign="top">
+      <b>Outdoor</b><br/>
+      Hands-free capture, wearable sensing, and assisted mobility under real battery &amp; heat limits.
     </td>
-    <td width="50%" valign="top">
-      <b>02 · Swappable on-device models</b><br/>
-      Treating small models (Qwen, Gemma, LiteRT, ExecuTorch, llama.cpp) as replaceable components benchmarked on real devices for accuracy, P95 latency, energy, and heat.
+    <td width="33%" valign="top">
+      <b>Home &amp; XR</b><br/>
+      Calm, offline-first ambient help and spatial spaces with user-owned local memory.
     </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <b>03 · Outdoor, home &amp; work interaction</b><br/>
-      Low-friction voice, sensor fusion, and cancel / retry UX for outdoor wearables and home / XR spaces, plus personal work agents with user-owned local memory that distill requirements and coordinate agent-to-agent (A2A) before escalating decisions to humans.
-    </td>
-    <td width="50%" valign="top">
-      <b>04 · Versioned eval &amp; safe rollback</b><br/>
-      Opt-in failure replays, per-version metrics, single-device canary updates, and automatic revert rules when user experience degrades.
+    <td width="34%" valign="top">
+      <b>Work</b><br/>
+      Personal agents that clarify fuzzy requirements and coordinate via <b>MCP / A2A</b> before escalating real decisions to humans.
     </td>
   </tr>
 </table>
 
-## System map
-
-System layers are not a reading syllabus — I start from a measurable bottleneck on a device and trace downward into whichever layer owns it.
+## System loop
 
 <div align="center">
-  <img src="./assets/system-map.svg" width="100%" alt="System map separating the main Android AP execution path from optional low-power MCU or CHRE nodes and board-specific EC, BIOS, or Yocto Linux hardware" />
+  <img src="./assets/loop-v11.svg" width="100%" alt="Two loops: a fast offline local interaction loop across outdoor, home, and work inside a slow versioned evaluation and rollback cycle" />
 </div>
 
-## Milestone roadmap
+## Stack
+
+| Layer | 2026 focus |
+| :--- | :--- |
+| **OS &amp; hardware** | Android / Linux scheduling, memory bandwidth contention, Thermal HAL, Perfetto, boot &amp; power; **AOSP CHRE** / **Zephyr MCU** only when standby power or real-time timing requires it. |
+| **On-device AI** | **Android AICore**, **LiteRT / LiteRT-LM**, **ExecuTorch** (PyTorch Core), `llama.cpp`; swappable small multimodal models (Qwen, Gemma) judged by P95 latency, energy, and sustained heat. |
+| **Personal agents** | **Android AppFunctions**, **MCP** (local tools &amp; user-owned private memory), and **A2A v1.0** (Linux Foundation AAIF — opaque agent-to-agent delegation with human-in-the-loop pause). |
+| **Eval &amp; rollback** | Minimal opt-in metrics, failure replay, single-device canary updates, and automatic revert rules when real UX regresses. |
+
+## Roadmap
 
 <div align="center">
   <img src="./assets/roadmap-v3.svg" width="100%" alt="Outcome-gated milestone roadmap: 00 Need, 01 Baseline, 02 Tune, then 03 Interact and 04 Update in parallel" />
 </div>
 
-Instead of guessing months, each step is gated by real evidence: start with **one concrete task** compared against a simple non-AI baseline (`00 Need`), build an offline reproducible baseline on a real phone (`01 Baseline`), tune OS scheduling and models only against observed bottlenecks (`02 Tune`), and then run real-world interaction UX (`03 Interact`) in parallel with versioned evaluation and rollback (`04 Update`). Moving toward dedicated low-power nodes or physical actuators comes later, only when a scene is proven, controllable, and clearly lighter for the person using it. Stronger LLMs speed up reading code, wiring adapters, and writing evals along the way — while thermal limits, ambient noise, and daily retention still have to be earned on real devices.
+Outcome-gated instead of calendar guesses: prove one narrow task beats a simple non-AI baseline (`00`), lock an offline phone benchmark (`01`), tune from measured bottlenecks (`02`), then run UX (`03`) and safe rollback (`04`) in parallel. Stronger LLMs speed up code, glue, and evals — physical heat, noise, and daily retention stay measured on hardware.
 
 ## Reading
 
-- [llama.cpp / ggml](https://github.com/ggml-org/llama.cpp) — quantization formats, mmap weight layout, and mobile CPU/GPU kernels
-- [ExecuTorch](https://pytorch.org/executorch/stable/) — delegate lowering, memory planning, and Qualcomm / XNNPACK backends
-- [Android Thermal HAL](https://source.android.com/docs/core/power/thermal-mitigation) — skin-temperature zones, throttling callbacks, and sustained workloads
-- [AOSP Context Hub (CHRE)](https://source.android.com/docs/core/interaction/contexthub) — always-on low-power sensor coprocessor architecture alongside the AP
-- [Perfetto](https://perfetto.dev/docs/) — system tracing across CPU frequency, GPU/NPU handoffs, and memory pressure
-- [LiteRT](https://ai.google.dev/edge/litert) — on-device runtime and hardware delegate integration on Android
-- [Agent2Agent (A2A) Protocol](https://github.com/a2aproject/A2A) — open protocol for opaque agent-to-agent task delegation and human-in-the-loop pauses
+- [Android AICore &amp; LiteRT](https://ai.google.dev/edge/litert) — system-managed on-device AI and GPU/NPU runtimes on Android
+- [ExecuTorch](https://pytorch.org/executorch/stable/) — PyTorch Core edge runtime, delegate lowering, and memory planning
+- [Android Thermal HAL](https://source.android.com/docs/core/power/thermal-mitigation) &amp; [CHRE](https://source.android.com/docs/core/interaction/contexthub) — thermal mitigation and always-on low-power sensor coprocessor
+- [Perfetto](https://perfetto.dev/docs/) — system tracing across CPU/GPU/NPU handoffs, memory bandwidth, and jank
+- [llama.cpp / ggml](https://github.com/ggml-org/llama.cpp) — quantization formats, mmap weight layout, and mobile kernels
+- [MCP](https://modelcontextprotocol.io/) &amp; [A2A v1.0](https://github.com/a2aproject/A2A) — AAIF protocols for local tool/memory binding and opaque agent-to-agent delegation
 
 ---
 
