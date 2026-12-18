@@ -24,7 +24,7 @@
   <sub>Offline-first Android, with the inference stack underneath it.</sub>
 </p>
 
-## Lab
+## Lab · on-device inference budget
 
 What fits a 12 GB phone, and how fast it actually decodes. Roofline estimate — weights are
 exact, decode assumes a memory-bandwidth-bound kernel at 55 % efficiency (LPDDR5X, 51 GB/s),
