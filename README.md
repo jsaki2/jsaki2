@@ -29,16 +29,10 @@
 
 <div align="center">
   <a href="https://jsaki2.github.io">
-    <img src="./assets/site-preview.png" width="100%" alt="Interactive profile — on-device inference budget lab, command palette, notes" />
+    <img src="./assets/lab-preview.png" width="100%" alt="The lab: dial in parameters, context, precision and bandwidth to see whether a model fits a phone" />
   </a>
-  <br/><br/>
-  <a href="https://jsaki2.github.io"><b>jsaki2.github.io</b></a>
-  <br/>
-  <sub>inference-budget lab · command palette <code>⌘K</code> · no trackers</sub>
+  <sub><a href="https://jsaki2.github.io"><b>jsaki2.github.io</b></a> — command palette <code>⌘K</code>, terminal, stack filter</sub>
 </div>
-
-<br/>
-
 
 ## Focus
 
