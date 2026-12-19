@@ -18,7 +18,7 @@
     </td>
     <td width="34%" valign="top">
       <b>Work</b><br/>
-      Personal agents that clarify fuzzy requirements and coordinate via <b>MCP / A2A</b> before escalating real decisions to humans.
+      Personal agents that clarify requirements and coordinate via <b>MCP / A2A</b> before escalating decisions.
     </td>
   </tr>
 </table>
@@ -33,17 +33,17 @@
 
 | Layer | 2026 focus |
 | :--- | :--- |
-| **OS &amp; hardware** | Android / Linux scheduling, memory bandwidth contention, Thermal HAL, Perfetto, boot &amp; power; **AOSP CHRE** / **Zephyr MCU** only when standby power or real-time timing requires it. |
+| **OS &amp; HW** | Android / Linux scheduling, memory bandwidth contention, Thermal HAL, Perfetto, boot &amp; power; **AOSP CHRE** / **Zephyr MCU** only when standby power or real-time timing requires it. |
 | **On-device AI** | **Android AICore**, **LiteRT / LiteRT-LM**, **ExecuTorch** (PyTorch Core), `llama.cpp`; swappable small multimodal models (Qwen, Gemma) judged by P95 latency, energy, and sustained heat. |
-| **Personal agents** | **Android AppFunctions**, **MCP** (local tools &amp; user-owned private memory), and **A2A v1.0** (Linux Foundation AAIF — opaque agent-to-agent delegation with human-in-the-loop pause). |
-| **Eval &amp; rollback** | Minimal opt-in metrics, failure replay, single-device canary updates, and automatic revert rules when real UX regresses. |
+| **Agents** | **Android AppFunctions**, **MCP** (local tools &amp; user-owned private memory), and **A2A v1.0** (Linux Foundation AAIF — opaque agent-to-agent delegation with human-in-the-loop pause). |
+| **Eval &amp; OTA** | Minimal opt-in metrics, failure replay, single-device canary updates, and automatic revert rules when real UX regresses. |
 
 ## Roadmap
 
-1. **Android OS &amp; hardware foundations** — Deepening Android / Linux scheduling, memory bandwidth contention, Thermal HAL, power states, boot chains (`XBL / ABL`), and Perfetto tracing.
-2. **On-device small models &amp; runtimes** — Building reproducible benchmarks and swappable model pipelines across **Android AICore**, **LiteRT / LiteRT-LM**, **ExecuTorch**, and `llama.cpp` under real RAM, latency, and thermal budgets.
-3. **Local sensing &amp; personal agents** — Extending from phones to always-on **AOSP CHRE** / **Zephyr MCU** sensing and local-memory personal agents (**Android AppFunctions**, **MCP**, **A2A v1.0**) for outdoor, home/XR, and work workflows.
-4. **Versioned eval, safe rollback &amp; embodied hardware** — Closing the loop with per-version device metrics, failure replay, and rollback-safe updates, then moving toward dedicated interactive hardware and safe physical actuators.
+1. **OS &amp; hardware foundations** — Understand scheduling, thermal throttling, power states, and boot behaviour well enough to debug real edge bottlenecks.
+2. **On-device model pipelines** — Keep small models swappable and benchmarked offline on real phones for latency, energy, and sustained heat.
+3. **Sensing &amp; personal agents** — Extend to always-on low-power sensing and private-memory agents across outdoor, home/XR, and work workflows.
+4. **Eval, rollback &amp; embodied hardware** — Close the loop with versioned metrics and safe rollbacks before moving toward dedicated interactive hardware.
 
 *Stronger LLMs accelerate reading code, wiring integrations, and writing evals across these layers — while power, heat, latency, and real usefulness stay verified on hardware.*
 
