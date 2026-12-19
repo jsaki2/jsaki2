@@ -40,11 +40,12 @@
 
 ## Roadmap
 
-<div align="center">
-  <img src="./assets/roadmap-v3.svg" width="100%" alt="Outcome-gated milestone roadmap: 00 Need, 01 Baseline, 02 Tune, then 03 Interact and 04 Update in parallel" />
-</div>
+1. **Android OS &amp; hardware foundations** — Deepening Android / Linux scheduling, memory bandwidth contention, Thermal HAL, power states, boot chains (`XBL / ABL`), and Perfetto tracing.
+2. **On-device small models &amp; runtimes** — Building reproducible benchmarks and swappable model pipelines across **Android AICore**, **LiteRT / LiteRT-LM**, **ExecuTorch**, and `llama.cpp` under real RAM, latency, and thermal budgets.
+3. **Local sensing &amp; personal agents** — Extending from phones to always-on **AOSP CHRE** / **Zephyr MCU** sensing and local-memory personal agents (**Android AppFunctions**, **MCP**, **A2A v1.0**) for outdoor, home/XR, and work workflows.
+4. **Versioned eval, safe rollback &amp; embodied hardware** — Closing the loop with per-version device metrics, failure replay, and rollback-safe updates, then moving toward dedicated interactive hardware and safe physical actuators.
 
-Outcome-gated instead of calendar guesses: prove one narrow task beats a simple non-AI baseline (`00`), lock an offline phone benchmark (`01`), tune from measured bottlenecks (`02`), then run UX (`03`) and safe rollback (`04`) in parallel. Stronger LLMs speed up code, glue, and evals — physical heat, noise, and daily retention stay measured on hardware.
+*Stronger LLMs accelerate reading code, wiring integrations, and writing evals across these layers — while power, heat, latency, and real usefulness stay verified on hardware.*
 
 ## Reading
 
